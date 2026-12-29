@@ -1,0 +1,26 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int *p, n, i;
+
+    p = (int *)malloc(3 * sizeof(int));
+
+    printf("Enter 3 elements:");
+    for(i=0; i<3; i++)
+        scanf("%d", &p[i]);
+
+    p = (int *)realloc(p, 5 * sizeof(int));
+
+    printf("Enter 2 more elements:");
+    for(i=3; i<5; i++)
+        scanf("%d", &p[i]);
+
+    printf("Array elements:");
+    for(i=0; i<5; i++)
+        printf("%d ", p[i]);
+
+    free(p);
+    return 0;
+}
