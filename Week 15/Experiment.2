@@ -1,0 +1,23 @@
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char str[] = "Hello World";
+    char data[50];
+
+    fp = fopen("data.dat", "wb");
+
+    fwrite(str, sizeof(str), 1, fp);
+    fclose(fp);
+
+    fp = fopen("data.dat", "rb");
+
+    fread(data, sizeof(str), 1, fp);
+
+    printf("File contents: %s", data);
+
+    fclose(fp);
+
+    return 0;
+}
