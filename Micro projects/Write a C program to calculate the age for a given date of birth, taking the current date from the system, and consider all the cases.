@@ -1,0 +1,97 @@
+include <stdio.h>
+#include <time.h>
+
+// Function to check if a given year is a leap year
+int isLeapYear(int year) {
+    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+}
+
+// Function to get the maximum number of days in a given month and year
+int getDaysInMonth(int month, int year) {
+    int days[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (month == 2 && isLeapYear(year)) {
+        return 29;
+    }
+    return days[month - 1];
+}
+
+// Function to validate the entered date of birth
+int isValidDate(int day, int month, int year) {
+    if (year < 1 || month < 1 || month > 12 || day < 1) {
+        return 0;
+    }
+    if (day > getDaysInMonth(month, year)) {
+        return 0;
+    }
+    return 1;
+}
+
+int main() {
+    int bDay, bMonth, bYear;
+
+    // 1. Fetch current date from the system
+    time_t t = time(NULL);
+    struct tm *current = localtime(&t);
+    
+    int cDay = current->tm_mday;
+    int cMonth = current->tm_mon + 1;     // tm_mon is 0-indexed (0 to 11)
+    int cYear = current->tm_year + 1900;  // tm_year is years since 1900
+
+    printf("Current System Date: %02d-%02d-%d\n", cDay, cMonth, cYear);
+    printf("Enter Date of Birth (DD MM YYYY): ");
+    
+    // Check if input format is valid
+    if (scanf("%d %d %d", &bDay, &bMonth, &bYear) != 3) {
+        printf("Error: Invalid input format.\n");
+        return 1;
+    }
+
+    // 2. Case: Invalid calendar date (e.g., 30-02-2000 or 32-13-2005)
+    if (!isValidDate(bDay, bMonth, bYear)) {
+        printf("Error: The entered Date of Birth is not a valid calendar date.\n");
+        return 1;
+    }
+
+    // 3. Case: Future Date of Birth
+    if (bYear > cYear || 
+       (bYear == cYear && bMonth > cMonth) || 
+       (bYear == cYear && bMonth == cMonth && bDay > cDay)) {
+        printf("Error: Date of Birth cannot be in the future!\n");
+        return 1;
+    }
+
+    // 4. Case: Born today
+    if (bYear == cYear && bMonth == cMonth && bDay == cDay) {
+        printf("Age: 0 Years, 0 Months, 0 Days (Born today!)\n");
+        return 0;
+    }
+
+    // 5. Core Age Calculation with borrowing logic
+    int ageDay = cDay;
+    int ageMonth = cMonth;
+    int ageYear = cYear;
+
+    // If birth day is greater than current day, borrow days from the previous month
+    if (bDay > ageDay) {
+        ageMonth -= 1;
+        if (ageMonth == 0) {
+            ageMonth = 12;
+            ageYear -= 1;
+        }
+        ageDay += getDaysInMonth(ageMonth, ageYear);
+    }
+
+    // If birth month is greater than current month, borrow 12 months from the current year
+    if (bMonth > ageMonth) {
+        ageYear -= 1;
+        ageMonth += 12;
+    }
+
+    int finalDays = ageDay - bDay;
+    int finalMonths = ageMonth - bMonth;
+    int finalYears = ageYear - bYear;
+
+    printf("Exact Age: %d Years, %d Months, %d Days\n", finalYears, finalMonths, finalDays);
+
+    return 0;
+}
