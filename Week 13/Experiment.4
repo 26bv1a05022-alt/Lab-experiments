@@ -1,0 +1,16 @@
+#include<stdio.h>
+#include <stdlib.h>
+int main()f
+int *ptr, i;
+// Initial allocation for 2 integer ptr =(int*)malloc(2 * sizeof(int))ptr[0]=10;
+ptr[1]= 20;
+printf("Initial elements: %d, %d\n"
+// Resize memory to hold 4 integers ptr =(int*)realloc(ptr, 4 * sizeof ptr[2]=30;
+ptr[3]=40;
+printf("Elements after realloc：");
+for (i=0;i<4；i++)1
+printf("%d", ptr[i]);
+丁し
+printf("\n")；free(ptr);
+return 0;
+}
