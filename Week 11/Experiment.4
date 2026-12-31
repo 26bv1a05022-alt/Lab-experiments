@@ -1,0 +1,19 @@
+#include <stdio.h>
+int main()1
+char str[100];
+char *ptr = str;
+int lower =0, upper=0, digits=
+printf("Enter a string:");
+fgets(str, sizeof(str), stdin);
+while (*ptr !='10'&& *ptr != '\n'
+if (*ptr>='a' && *ptr<='z')
+lower++;
+felse if (*ptr>='A' && *ptr upper++;
+f else if (*ptr>='0' && *ptr digits++;
+ elsef
+others++;
+ptr++;
+子
+printf("Lowercase:%d\n", lower);
+Drintf("Unercase: %dln", upper):
+}
